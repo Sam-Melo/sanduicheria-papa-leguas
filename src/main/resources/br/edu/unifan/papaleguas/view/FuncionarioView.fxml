@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.edu.unifan.papaleguas.controller.FuncionarioController" spacing="20">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <VBox styleClass="formulario" spacing="6" prefWidth="320" minWidth="290">
+        <Label text="Cadastro de funcionário" styleClass="titulo-tela"/>
+        <Label text="Nome *"/>
+        <TextField fx:id="txtNome"/>
+        <Label text="Telefone"/>
+        <TextField fx:id="txtTelefone" promptText="(62) 99999-0000"/>
+        <Label text="Função *"/>
+        <ComboBox fx:id="cbFuncao" promptText="Escolha" maxWidth="Infinity"/>
+        <CheckBox fx:id="chkAtivo" text="Ativo (trabalhando atualmente)" selected="true"/>
+        <HBox spacing="8" styleClass="barra-botoes">
+            <Button text="Novo" onAction="#novo" styleClass="botao-secundario"/>
+            <Button text="Salvar" onAction="#salvar" styleClass="botao-primario" defaultButton="true"/>
+            <Button text="Excluir" onAction="#excluir" styleClass="botao-perigo"/>
+        </HBox>
+    </VBox>
+
+    <VBox spacing="10" HBox.hgrow="ALWAYS">
+        <TextField fx:id="txtBusca" promptText="Buscar funcionário"/>
+        <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn text="Nome" prefWidth="240">
+                    <cellValueFactory><PropertyValueFactory property="nome"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Telefone" prefWidth="140">
+                    <cellValueFactory><PropertyValueFactory property="telefone"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Função" prefWidth="120">
+                    <cellValueFactory><PropertyValueFactory property="funcao"/></cellValueFactory>
+                </TableColumn>
+                <TableColumn text="Ativo" prefWidth="70">
+                    <cellValueFactory><PropertyValueFactory property="ativo"/></cellValueFactory>
+                </TableColumn>
+            </columns>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            <placeholder><Label text="Nenhum funcionário encontrado."/></placeholder>
+        </TableView>
+    </VBox>
+</HBox>

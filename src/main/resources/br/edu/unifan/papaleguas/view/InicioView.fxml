@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="br.edu.unifan.papaleguas.controller.InicioController" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <Label text="Resumo de hoje" styleClass="titulo-tela"/>
+    <Label text="Para lançar uma venda, clique em &quot;Pedidos&quot; no menu à esquerda." wrapText="true" styleClass="texto-ajuda"/>
+
+    <FlowPane hgap="16" vgap="16">
+        <VBox styleClass="cartao">
+            <Label text="Pedidos hoje" styleClass="cartao-rotulo"/>
+            <Label fx:id="lblPedidosHoje" text="0" styleClass="cartao-numero"/>
+        </VBox>
+        <VBox styleClass="cartao">
+            <Label text="Faturamento hoje" styleClass="cartao-rotulo"/>
+            <Label fx:id="lblFaturamentoHoje" text="R$ 0,00" styleClass="cartao-numero"/>
+        </VBox>
+        <VBox styleClass="cartao">
+            <Label text="Ticket médio" styleClass="cartao-rotulo"/>
+            <Label fx:id="lblTicketMedio" text="R$ 0,00" styleClass="cartao-numero"/>
+        </VBox>
+        <VBox styleClass="cartao">
+            <Label text="Pedidos em preparo" styleClass="cartao-rotulo"/>
+            <Label fx:id="lblEmPreparo" text="0" styleClass="cartao-numero"/>
+        </VBox>
+        <VBox styleClass="cartao-alerta">
+            <Label text="Ingredientes para comprar" styleClass="cartao-rotulo"/>
+            <Label fx:id="lblEmFalta" text="0" styleClass="cartao-numero"/>
+        </VBox>
+    </FlowPane>
+
+    <Label text="Lista de compras (estoque no mínimo ou abaixo)" styleClass="titulo-secao"/>
+    <ListView fx:id="lstEmFalta" prefHeight="180" VBox.vgrow="ALWAYS"/>
+
+    <Label text="Lembrete: clique em &quot;Fazer cópia de segurança&quot; ao fechar o caixa. O sistema também faz uma cópia sozinho sempre que é fechado." wrapText="true" styleClass="texto-ajuda"/>
+</VBox>

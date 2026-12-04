@@ -1,0 +1,14 @@
+digraph MVC {
+    graph [rankdir=TB, fontname="Helvetica", bgcolor="white", pad=0.3, nodesep=0.4, label="Arquitetura em camadas (MVC + DAO)", labelloc=t, fontsize=18];
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, fillcolor="#fbeee9", color="#9C2F1C"];
+    edge [color="#5f5a4e", fontname="Helvetica", fontsize=10];
+    U [label="Usuário\n(atendente no balcão)", shape=ellipse, fillcolor="#fff7e0", color="#c98a1b"];
+    V [label="VISÃO\nTelas FXML (SceneBuilder)\n+ estilo.css"];
+    C [label="CONTROLE\nPedidoController, ProdutoController,\nIngredienteController, ..."];
+    S [label="SERVIÇO (regras)\nPedidoService (baixa de estoque)\nBackupService"];
+    D [label="PERSISTÊNCIA\nGenericDAO<T> + DAOs\nRelatorioDAO (JPQL)"];
+    M [label="MODELO\nEntidades JPA\n(Produto, Pedido, Ingrediente...)"];
+    B [label="Banco H2 embarcado\n(arquivo no computador)", shape=cylinder, fillcolor="#e8e4da"];
+    U -> V [label="clica / digita"]; V -> C [label="@FXML / onAction"];
+    C -> S; C -> D; S -> D; D -> M [label="usa"]; D -> B [label="JPA / Hibernate"];
+}

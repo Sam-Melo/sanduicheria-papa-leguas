@@ -1,0 +1,59 @@
+digraph Classes {
+    graph [rankdir=TB, fontname="Helvetica", nodesep=0.45, ranksep=0.55, bgcolor="white", pad=0.3, label="Diagrama de Classes - Sanduicheria Papa-Léguas", labelloc=t, fontsize=18];
+    node  [shape=plain, fontname="Helvetica", fontsize=11];
+    edge  [fontname="Helvetica", fontsize=10];
+
+    Validavel [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#fff7e0">
+        <tr><td><i>«interface»</i></td></tr><tr><td><b>Validavel</b></td></tr><hr/>
+        <tr><td align="left">+ validar(): void</td></tr></table>>];
+    EntidadeBase [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#fbeee9">
+        <tr><td><i>«abstract» @MappedSuperclass</i></td></tr><tr><td><b>EntidadeBase</b></td></tr><hr/>
+        <tr><td align="left">- id: Long</td></tr><hr/><tr><td align="left">+ isNova(): boolean</td></tr></table>>];
+    Pessoa [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#fbeee9">
+        <tr><td><i>«abstract» @Entity SINGLE_TABLE</i></td></tr><tr><td><b>Pessoa</b></td></tr><hr/>
+        <tr><td align="left">- nome: String</td></tr><tr><td align="left">- telefone: String</td></tr><hr/>
+        <tr><td align="left">+ getTipoDescricao(): String «abstract»</td></tr><tr><td align="left">+ validar(): void</td></tr></table>>];
+    Cliente [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+        <tr><td><b>Cliente</b></td></tr><hr/>
+        <tr><td align="left">- bairro: String</td></tr><tr><td align="left">- endereco: String</td></tr><hr/>
+        <tr><td align="left">+ getTipoDescricao(): String</td></tr><tr><td align="left">+ temEndereco(): boolean</td></tr></table>>];
+    Funcionario [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+        <tr><td><b>Funcionario</b></td></tr><hr/>
+        <tr><td align="left">- funcao: String</td></tr><tr><td align="left">- ativo: Boolean</td></tr><hr/>
+        <tr><td align="left">+ getTipoDescricao(): String</td></tr></table>>];
+    Categoria [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+        <tr><td><b>Categoria</b></td></tr><hr/><tr><td align="left">- nome: String</td></tr></table>>];
+    Ingrediente [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+        <tr><td><b>Ingrediente</b></td></tr><hr/>
+        <tr><td align="left">- nome: String</td></tr><tr><td align="left">- unidade: String</td></tr>
+        <tr><td align="left">- estoque: int</td></tr><tr><td align="left">- estoqueMinimo: int</td></tr><hr/>
+        <tr><td align="left">+ isEmFalta(): boolean</td></tr></table>>];
+    Produto [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+        <tr><td><b>Produto</b></td></tr><hr/>
+        <tr><td align="left">- nome: String</td></tr><tr><td align="left">- descricao: String</td></tr>
+        <tr><td align="left">- preco: BigDecimal</td></tr><tr><td align="left">- ativo: Boolean</td></tr><hr/>
+        <tr><td align="left">+ validar(): void</td></tr></table>>];
+    Pedido [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+        <tr><td><b>Pedido</b></td></tr><hr/>
+        <tr><td align="left">- data: LocalDate</td></tr><tr><td align="left">- hora: LocalTime</td></tr>
+        <tr><td align="left">- tipo: TipoPedido</td></tr><tr><td align="left">- formaPagamento: FormaPagamento</td></tr>
+        <tr><td align="left">- status: StatusPedido</td></tr><hr/>
+        <tr><td align="left">+ adicionarItem(ItemPedido)</td></tr><tr><td align="left">+ getTotal(): BigDecimal</td></tr>
+        <tr><td align="left">+ validar(): void</td></tr></table>>];
+    ItemPedido [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+        <tr><td><b>ItemPedido</b></td></tr><hr/>
+        <tr><td align="left">- quantidade: int</td></tr><tr><td align="left">- precoUnitario: BigDecimal</td></tr>
+        <tr><td align="left">- observacao: String</td></tr><hr/><tr><td align="left">+ getSubtotal(): BigDecimal</td></tr></table>>];
+
+    EntidadeBase -> Validavel [arrowhead=onormal, style=dashed, label=" implementa"];
+    {Pessoa Categoria Ingrediente Produto Pedido ItemPedido} -> EntidadeBase [arrowhead=onormal];
+    Cliente -> Pessoa [arrowhead=onormal];
+    Funcionario -> Pessoa [arrowhead=onormal];
+
+    Categoria -> Produto [arrowhead=none, taillabel="1", headlabel="N", label="  classifica (1:N)", color="#9C2F1C", fontcolor="#9C2F1C"];
+    Ingrediente -> Produto [arrowhead=none, taillabel="N", headlabel="N", label="  receita (N:N)\n  produto_ingrediente", color="#c98a1b", fontcolor="#a06d10"];
+    Cliente -> Pedido [arrowhead=none, taillabel="1", headlabel="N", label="  faz (1:N)", color="#9C2F1C", fontcolor="#9C2F1C"];
+    Funcionario -> Pedido [arrowhead=none, taillabel="1", headlabel="N", label="  atende (1:N)", color="#9C2F1C", fontcolor="#9C2F1C"];
+    Pedido -> ItemPedido [arrowhead=none, arrowtail=diamond, dir=back, taillabel="1", headlabel="N", label="  contém (1:N)\n  cascade", color="#9C2F1C", fontcolor="#9C2F1C"];
+    Produto -> ItemPedido [arrowhead=none, taillabel="1", headlabel="N", label="  (1:N)", color="#9C2F1C", fontcolor="#9C2F1C"];
+}

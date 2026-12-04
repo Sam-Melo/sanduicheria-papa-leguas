@@ -1,0 +1,85 @@
+/* Visual simples, letras grandes e botoes largos: pensado para uso rapido no balcao */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 15px;
+    -fx-background-color: #f5f3ee;
+}
+
+.cabecalho {
+    -fx-background-color: #9C2F1C;
+    -fx-padding: 12 20 12 20;
+}
+.cabecalho-icone { -fx-font-size: 30px; }
+.cabecalho-titulo { -fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold; }
+.cabecalho-sub { -fx-text-fill: #FFE3C4; -fx-font-size: 13px; }
+
+.menu {
+    -fx-background-color: #e8e4da;
+    -fx-pref-width: 240px;
+}
+.menu-botao {
+    -fx-background-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 12 10 12;
+    -fx-font-size: 15px;
+    -fx-cursor: hand;
+}
+.menu-botao:hover { -fx-background-color: #d9d3c4; }
+.menu-ativo { -fx-background-color: #9C2F1C; -fx-text-fill: white; -fx-font-weight: bold; }
+.menu-ativo:hover { -fx-background-color: #9C2F1C; }
+
+.conteudo { -fx-background-color: #f5f3ee; }
+
+.titulo-tela { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #9C2F1C; -fx-padding: 0 0 6 0; }
+.texto-ajuda { -fx-text-fill: #5f5a4e; -fx-font-size: 13px; }
+.resumo { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #9C2F1C; }
+
+.formulario {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);
+}
+.barra-botoes { -fx-padding: 12 0 0 0; }
+
+.botao-primario {
+    -fx-background-color: #9C2F1C; -fx-text-fill: white; -fx-font-weight: bold;
+    -fx-padding: 8 16 8 16; -fx-background-radius: 6; -fx-cursor: hand;
+}
+.botao-primario:hover { -fx-background-color: #7A2415; }
+.botao-secundario {
+    -fx-background-color: white; -fx-border-color: #b9b29f; -fx-border-radius: 6;
+    -fx-background-radius: 6; -fx-padding: 8 14 8 14; -fx-cursor: hand;
+}
+.botao-perigo {
+    -fx-background-color: #B4432F; -fx-text-fill: white;
+    -fx-padding: 8 14 8 14; -fx-background-radius: 6; -fx-cursor: hand;
+}
+.botao-backup {
+    -fx-background-color: #c98a1b; -fx-text-fill: white; -fx-font-weight: bold;
+    -fx-padding: 10 12 10 12; -fx-background-radius: 6; -fx-cursor: hand;
+}
+
+.table-view { -fx-font-size: 14px; }
+.linha-preparo { -fx-background-color: #fff1cf; }
+.linha-preparo:selected { -fx-background-color: #c98a1b; }
+.linha-alerta { -fx-background-color: #f6d5cf; }
+.linha-alerta:selected { -fx-background-color: #B4432F; }
+.linha-cancelada .table-cell { -fx-text-fill: #8a857a; }
+.total { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #9C2F1C; }
+.detalhe { -fx-font-size: 14px; -fx-text-fill: #3b372f; }
+
+.cartao, .cartao-alerta {
+    -fx-background-color: white; -fx-background-radius: 10; -fx-padding: 18;
+    -fx-pref-width: 200px; -fx-spacing: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);
+}
+.cartao-alerta { -fx-border-color: #B4432F; -fx-border-width: 0 0 0 5; -fx-border-radius: 10; }
+.cartao-rotulo { -fx-text-fill: #5f5a4e; }
+.cartao-numero { -fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #9C2F1C; }
+
+.rodape { -fx-background-color: #e8e4da; -fx-padding: 4 12 4 12; }
+.rodape .label { -fx-font-size: 12px; -fx-text-fill: #5f5a4e; }
+.titulo-secao { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #7A2415; -fx-padding: 8 0 2 0; }
+.rolagem { -fx-background-color: transparent; -fx-background: transparent; }

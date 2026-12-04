@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+out/
+# LGPD: nunca versionar dados reais do parceiro
+*.mv.db
+*.trace.db
+dados/
+backups/
+*.zip
