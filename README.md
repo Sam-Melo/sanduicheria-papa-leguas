@@ -24,7 +24,7 @@ Os testes foram manuais, seguindo o roteiro em `docs/plano-de-testes.md` (cada c
 - Banco: `[pasta do usuário]/PapaLeguas/dados/papaleguas.mv.db`
 - Cópias de segurança: `[pasta do usuário]/PapaLeguas/backups/` (automática ao fechar + botão manual; guarda as 30 últimas)
 
-## Estrutura (MVC + DAO)
+## Estrutura (MVC + DAO
 ```
 model/       entidades JPA (EntidadeBase, Pessoa, Cliente, Funcionario, Categoria, Ingrediente, Produto, Pedido, ItemPedido) + enums
 dao/         JPAUtil, GenericDAO<T> (CRUD), DAOs específicos, PedidoDAO (pedido + estoque na mesma transação), RelatorioDAO (JPQL)
