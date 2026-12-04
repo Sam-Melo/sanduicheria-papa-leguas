@@ -1,0 +1,80 @@
+digraph DER {
+    graph [rankdir=LR, fontname="Helvetica", nodesep=0.55, ranksep=1.1, bgcolor="white", pad=0.3,
+           label="Modelo do Banco de Dados (DER) - Sanduicheria Papa-Léguas\nPK = chave primária   FK = chave estrangeira", labelloc=t, fontsize=18];
+    node  [shape=plain, fontname="Helvetica", fontsize=11];
+    edge  [fontname="Helvetica", fontsize=10, color="#5f5a4e", arrowhead=crow, arrowtail=tee, dir=both];
+
+    PESSOA [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#9C2F1C" colspan="2"><font color="white"><b>PESSOA</b></font></td></tr>
+      <tr><td align="left"><b>PK</b></td><td align="left"><b>ID</b> BIGINT</td></tr>
+      <tr><td></td><td align="left">TIPO VARCHAR (CLIENTE / FUNCIONARIO)</td></tr>
+      <tr><td></td><td align="left">NOME VARCHAR(120) NOT NULL</td></tr>
+      <tr><td></td><td align="left">TELEFONE VARCHAR(20)</td></tr>
+      <tr><td></td><td align="left">BAIRRO VARCHAR(60)   <i>cliente</i></td></tr>
+      <tr><td></td><td align="left">ENDERECO VARCHAR(160)   <i>cliente</i></td></tr>
+      <tr><td></td><td align="left">FUNCAO VARCHAR(40)   <i>funcionário</i></td></tr>
+      <tr><td></td><td align="left">ATIVO BOOLEAN   <i>funcionário</i></td></tr>
+    </table>>];
+
+    CATEGORIA [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#9C2F1C" colspan="2"><font color="white"><b>CATEGORIA</b></font></td></tr>
+      <tr><td align="left"><b>PK</b></td><td align="left"><b>ID</b> BIGINT</td></tr>
+      <tr><td></td><td align="left">NOME VARCHAR(60) NOT NULL UNIQUE</td></tr>
+    </table>>];
+
+    INGREDIENTE [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#9C2F1C" colspan="2"><font color="white"><b>INGREDIENTE</b></font></td></tr>
+      <tr><td align="left"><b>PK</b></td><td align="left"><b>ID</b> BIGINT</td></tr>
+      <tr><td></td><td align="left">NOME VARCHAR(80) NOT NULL UNIQUE</td></tr>
+      <tr><td></td><td align="left">UNIDADE VARCHAR(20)</td></tr>
+      <tr><td></td><td align="left">ESTOQUE INTEGER NOT NULL</td></tr>
+      <tr><td></td><td align="left">ESTOQUE_MINIMO INTEGER</td></tr>
+    </table>>];
+
+    PRODUTO [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#9C2F1C" colspan="2"><font color="white"><b>PRODUTO</b></font></td></tr>
+      <tr><td align="left"><b>PK</b></td><td align="left"><b>ID</b> BIGINT</td></tr>
+      <tr><td></td><td align="left">NOME VARCHAR(100) NOT NULL</td></tr>
+      <tr><td></td><td align="left">DESCRICAO VARCHAR(250)</td></tr>
+      <tr><td></td><td align="left">PRECO NUMERIC(10,2) NOT NULL</td></tr>
+      <tr><td></td><td align="left">ATIVO BOOLEAN</td></tr>
+      <tr><td align="left"><b>FK</b></td><td align="left">CATEGORIA_ID BIGINT</td></tr>
+    </table>>];
+
+    PRODUTO_INGREDIENTE [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#C98A1B" colspan="2"><font color="white"><b>PRODUTO_INGREDIENTE</b></font></td></tr>
+      <tr><td colspan="2"><i>tabela associativa (N:N) = receita</i></td></tr>
+      <tr><td align="left"><b>PK FK</b></td><td align="left">PRODUTO_ID BIGINT</td></tr>
+      <tr><td align="left"><b>PK FK</b></td><td align="left">INGREDIENTE_ID BIGINT</td></tr>
+    </table>>];
+
+    PEDIDO [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#9C2F1C" colspan="2"><font color="white"><b>PEDIDO</b></font></td></tr>
+      <tr><td align="left"><b>PK</b></td><td align="left"><b>ID</b> BIGINT</td></tr>
+      <tr><td></td><td align="left">DATA DATE NOT NULL</td></tr>
+      <tr><td></td><td align="left">HORA TIME NOT NULL</td></tr>
+      <tr><td></td><td align="left">TIPO VARCHAR(20) (BALCAO / ENTREGA)</td></tr>
+      <tr><td></td><td align="left">FORMA_PAGAMENTO VARCHAR(20)</td></tr>
+      <tr><td></td><td align="left">STATUS VARCHAR(20)</td></tr>
+      <tr><td align="left"><b>FK</b></td><td align="left">CLIENTE_ID BIGINT (pode ser nulo)</td></tr>
+      <tr><td align="left"><b>FK</b></td><td align="left">FUNCIONARIO_ID BIGINT</td></tr>
+    </table>>];
+
+    ITEM_PEDIDO [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+      <tr><td bgcolor="#9C2F1C" colspan="2"><font color="white"><b>ITEM_PEDIDO</b></font></td></tr>
+      <tr><td align="left"><b>PK</b></td><td align="left"><b>ID</b> BIGINT</td></tr>
+      <tr><td></td><td align="left">QUANTIDADE INTEGER NOT NULL</td></tr>
+      <tr><td></td><td align="left">PRECO_UNITARIO NUMERIC(10,2) NOT NULL</td></tr>
+      <tr><td></td><td align="left">OBSERVACAO VARCHAR(120)</td></tr>
+      <tr><td align="left"><b>FK</b></td><td align="left">PEDIDO_ID BIGINT NOT NULL</td></tr>
+      <tr><td align="left"><b>FK</b></td><td align="left">PRODUTO_ID BIGINT NOT NULL</td></tr>
+    </table>>];
+
+    CATEGORIA -> PRODUTO [label="  1 : N  "];
+    PRODUTO -> PRODUTO_INGREDIENTE [label="  1 : N  "];
+    INGREDIENTE -> PRODUTO_INGREDIENTE [label="  1 : N  "];
+    PESSOA -> PEDIDO [label="  cliente 1 : N  "];
+    PESSOA -> PEDIDO [label="  funcionário 1 : N  "];
+    PEDIDO -> ITEM_PEDIDO [label="  1 : N  "];
+    PRODUTO -> ITEM_PEDIDO [label="  1 : N  "];
+}
