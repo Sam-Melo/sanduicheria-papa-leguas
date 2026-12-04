@@ -2,7 +2,7 @@
 
 Projeto de Extensão "Software para a Comunidade". Sistema desktop para a **Sanduicheria Papa-Léguas** (Senador Canedo, GO) controlar cardápio, estoque de ingredientes, clientes, funcionários e pedidos, que antes eram anotados em comanda de papel e caderno.
 
-**Tecnologias:** Java 17+, JavaFX 21 (telas FXML), JPA com Hibernate 6, banco H2 embarcado, Maven.
+**Tecnologias:** Java 17+; JavaFX 21 (telas FXML), JPA com Hibernate 6, banco H2 embarcado, Maven.
 
 ## Como abrir no IntelliJ
 1. `File > Open` e escolha a pasta do projeto (a que tem o `pom.xml`). O IntelliJ baixa as dependências sozinho.
